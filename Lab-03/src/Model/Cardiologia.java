@@ -19,4 +19,4 @@ public class Cardiologia extends Pacientes {
         double grau = (getEdad() / 20.0) + puntos;
         return grau;
     }
-}
+} 
