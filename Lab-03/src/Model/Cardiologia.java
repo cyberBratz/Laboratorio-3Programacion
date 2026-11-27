@@ -1,22 +1,64 @@
 package Model;
-import Model.Pacientes;
+
+/**
+ * Paciente de la especialidad de cardiologia.
+ */
 public class Cardiologia extends Pacientes {
-    private final static double PUNTOS_EXTRA = 0.1;
-    private double minutosPrimerSintoma;
-    
-    public Cardiologia(String nombre, int edad, boolean alergia, double minutosPrimerSintoma){
+    private static final long serialVersionUID = 1L;
+    private static final double PUNTOS_POR_CADA_CINCO_MINUTOS = 0.1;
+
+    private final int minutosPrimerSintoma;
+
+    /**
+     * Crea un paciente de cardiologia.
+     *
+     * @param nombre nombre del paciente
+     * @param edad edad en años
+     * @param alergia indica si tiene alergias
+     * @param minutosPrimerSintoma minutos desde el inicio de los sintomas
+     */
+    public Cardiologia(String nombre, int edad, boolean alergia, int minutosPrimerSintoma) {
         super(nombre, edad, alergia);
+        if (minutosPrimerSintoma < 0) {
+            throw new IllegalArgumentException("Los minutos no pueden ser negativos.");
+        }
         this.minutosPrimerSintoma = minutosPrimerSintoma;
     }
 
-    public Pacientes copia(){
-        return new Cardiologia(getNom(), getEdad(), getAlergia(), this.minutosPrimerSintoma);
+    private Cardiologia(Cardiologia original) {
+        super(original);
+        this.minutosPrimerSintoma = original.minutosPrimerSintoma;
     }
 
-    public double calcularGrauUrgencia() {
-        double puntos = (minutosPrimerSintoma / 5) * PUNTOS_EXTRA;
+    @Override
+    public Pacientes copia() {
+        return new Cardiologia(this);
+    }
 
-        double grau = (getEdad() / 20.0) + puntos;
-        return grau;
+    /**
+     * Devuelve los minutos desde el inicio de los sintomas.
+     *
+     * @return minutos transcurridos
+     */
+    public int getMinutosPrimerSintoma() {
+        return minutosPrimerSintoma;
+    }
+
+    @Override
+    public double calcularGrauUrgencia() {
+        double puntosExtra = (minutosPrimerSintoma / 5) * PUNTOS_POR_CADA_CINCO_MINUTOS;
+        return limitarGrauUrgencia(
+                getEdad() / 20.0 + puntosExtra + getIncrementoUrgencia());
+    }
+
+    @Override
+    public String getEspecialidad() {
+        return "Cardiologia";
+    }
+
+    @Override
+    public String toString() {
+        return super.toString()
+                + "\nMinutos desde el inicio de los sintomas: " + minutosPrimerSintoma;
     }
 }

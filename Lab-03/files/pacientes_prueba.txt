@@ -1,0 +1,15 @@
+# Categoria|nombre|edad|alergia|datos especificos
+# Ginecologia: primer hijo|diabetes gestacional
+# Traumatologia: zona lesionada
+# Cardiologia: minutos desde el inicio de los sintomas
+# Otros: breve explicacion
+GINECOLOGIA|Ana Soler|30|no|no|si
+TRAUMATOLOGIA|Marc Vidal|66|no|brazo
+CARDIOLOGIA|Joan Ferrer|50|si|22
+OTROS|Laia Roca|46|no|Dolor abdominal desde esta manana
+GINECOLOGIA|Nuria Costa|24|si|si|no
+CARDIOLOGIA|Pau Serra|81|no|7
+TRAUMATOLOGIA|Marta Gil|17|no|tobillo
+OTROS|Eric Puig|39|si|Fiebre y malestar general
+CARDIOLOGIA|Rita Mas|63|no|35
+GINECOLOGIA|Clara Font|35|no|no|no

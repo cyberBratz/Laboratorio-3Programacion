@@ -1,65 +1,82 @@
 package Model;
-import Model.Pacientes;
 
+/**
+ * Paciente de la especialidad de ginecologia.
+ */
 public class Ginecologia extends Pacientes {
+    private static final long serialVersionUID = 1L;
+    private static final double PUNTOS_PRIMER_HIJO = 0.3;
+    private static final double PUNTOS_DIABETES = 0.5;
 
-
-    private static final double PUNTS_PRIMER_FILL = 0.3;
-    private static final double PUNTS_DIABETIS = 0.5;
-
-    private boolean primerHijo;
-    private boolean diabetisGestacional;
+    private final boolean primerHijo;
+    private final boolean diabetesGestacional;
 
     /**
-     * Crea un paciente de ginecologia.
+     * Crea una paciente de ginecologia.
      *
-     * @param Id codigo identificador
-     * @param nombre nombre del paciente
+     * @param nombre nombre de la paciente
      * @param edad edad en años
-     * @param alergia true si tiene alergia a algun medicamento.
-     * @param primerHijo true si és el primer hijo.
-     * @param diabetisGestacional true si tiene diabetis gestacional.
+     * @param alergia indica si tiene alergias
+     * @param primerHijo indica si es su primer hijo
+     * @param diabetesGestacional indica si tiene diabetes gestacional
      */
     public Ginecologia(String nombre, int edad, boolean alergia,
-                       boolean primerHijo, boolean diabetisGestacional) {
+                       boolean primerHijo, boolean diabetesGestacional) {
         super(nombre, edad, alergia);
         this.primerHijo = primerHijo;
-        this.diabetisGestacional = diabetisGestacional;
+        this.diabetesGestacional = diabetesGestacional;
     }
 
-    public Pacientes copia(){
-        return new Ginecologia(getNom(), getEdad(), getAlergia(), this.primerHijo, this.diabetisGestacional);
+    private Ginecologia(Ginecologia original) {
+        super(original);
+        this.primerHijo = original.primerHijo;
+        this.diabetesGestacional = original.diabetesGestacional;
     }
+
+    @Override
+    public Pacientes copia() {
+        return new Ginecologia(this);
+    }
+
+    /**
+     * Indica si es el primer hijo.
+     *
+     * @return true si es el primer hijo
+     */
     public boolean isPrimerHijo() {
         return primerHijo;
     }
 
-    public boolean isDiabetisGestacional() {
-        return diabetisGestacional;
+    /**
+     * Indica si hay diabetes gestacional.
+     *
+     * @return true si tiene diabetes gestacional
+     */
+    public boolean isDiabetesGestacional() {
+        return diabetesGestacional;
     }
 
-   
     @Override
     public double calcularGrauUrgencia() {
-        double grau = getEdad() / 20.0;
+        double grado = getEdad() / 20.0;
         if (primerHijo) {
-            grau += PUNTS_PRIMER_FILL;
+            grado += PUNTOS_PRIMER_HIJO;
         }
-        if (diabetisGestacional) {
-            grau += PUNTS_DIABETIS;
+        if (diabetesGestacional) {
+            grado += PUNTOS_DIABETES;
         }
-        return grau;
+        return limitarGrauUrgencia(grado + getIncrementoUrgencia());
     }
 
-   
-    public String getEspecialitat() {
+    @Override
+    public String getEspecialidad() {
         return "Ginecologia";
     }
 
-
+    @Override
     public String toString() {
-       
-        return super.toString() +"\n\t Especialidad: "+ getEspecialitat() + "\n\t Primer hijo: " + formatBooleano(isPrimerHijo())
-                + "\n\t Diabetis gestacional: " + formatBooleano(isDiabetisGestacional());
+        return super.toString()
+                + "\nPrimer hijo: " + formatBooleano(primerHijo)
+                + "\nDiabetes gestacional: " + formatBooleano(diabetesGestacional);
     }
 }
