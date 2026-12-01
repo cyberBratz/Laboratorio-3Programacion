@@ -41,7 +41,7 @@ public class Ginecologia extends Pacientes {
    
     @Override
     public double calcularGrauUrgencia() {
-        double grau = getEdad() / 20.0;
+        double grau = super.calcularGrauUrgencia();
         if (primerHijo) {
             grau += PUNTS_PRIMER_FILL;
         }

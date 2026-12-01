@@ -5,6 +5,7 @@ public abstract class Pacientes {
     private int edad;
     private boolean alergia;
     private int Id;
+    
 
     public Pacientes(String nombre, int edad, boolean alergia ){
         Random random = new Random();
@@ -21,7 +22,10 @@ public abstract class Pacientes {
 
 	public abstract Pacientes copia(); //cada categoria  hija lo implementará
 
-    public abstract double calcularGrauUrgencia();
+    public  double calcularGrauUrgencia(){
+        return edad / 20.0;
+         
+    }
 
     public String getNom(){
         return nombre;

@@ -14,16 +14,10 @@ public class Traumatologia extends Pacientes {
     public Pacientes copia(){
         return new Traumatologia(getNom(), getEdad(), getAlergia(), this.zonaLesion);
     }
-    public double calcularGrauUrgencia() {
-        double grau = getEdad() / 20.0;
-      
-        return grau;
-    }
-
-    
+       
     public String toString() {
         return super.toString() + 
                "\n\tEspecialidad: Traumatologia" + 
-               "\n\tZona de lesión: " + zonaLesion ;
+               "\n\tZona de lesión: " + getZonaLesion() ;
     }
 }

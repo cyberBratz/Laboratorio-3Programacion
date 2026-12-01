@@ -23,7 +23,7 @@ public class SalaDeEspera {
                 this.SalaDeEspera[numPacientes] = paciente.copia();
                 numPacientes++;
             }
-        } catch (ArrayIndexOutOfBoundsException e) {
+        } catch (ArrayIndexOutOfBoundsException e) { // EXCEPTION PROPIA !!!! Y VA EN EL MAIN
             // TODO: handle exception
             System.err.println("La sala de espera se encuentra llena en este momento.");
         }  

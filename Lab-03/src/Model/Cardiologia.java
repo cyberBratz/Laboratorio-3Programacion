@@ -16,7 +16,7 @@ public class Cardiologia extends Pacientes {
     public double calcularGrauUrgencia() {
         double puntos = (minutosPrimerSintoma / 5) * PUNTOS_EXTRA;
 
-        double grau = (getEdad() / 20.0) + puntos;
+        double grau = super.calcularGrauUrgencia() + puntos;
         return grau;
     }
 }
