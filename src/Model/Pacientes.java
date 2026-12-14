@@ -5,14 +5,17 @@ public abstract class Pacientes {
     private int edad;
     private boolean alergia;
     private int Id;
+    private double gradoUrgencia;
     
 
     public Pacientes(String nombre, int edad, boolean alergia ){
-        Random random = new Random();
+        Random random = new Random(); // QUE SEA UNA SECUENCIA 
         this.nombre = nombre;
         this.edad = edad; 
         this.alergia = alergia;
         this.Id = random.nextInt(9000) + 1000;
+        this.gradoUrgencia = calcularGrauUrgencia();
+
     }
     /**
      * Crea y deveulve una copia del objeto.
@@ -40,13 +43,16 @@ public abstract class Pacientes {
     }
 
     public double getGrauUrgencia(){
-        return calcularGrauUrgencia();
+        return gradoUrgencia;
     }
 
     public int getId(){
         return Id;
     }
 
+    // public void setGradoUrgencia(double punts){
+    //     this.gradoUrgencia = gradoUrgencia
+    // }
 
 
     protected String formatBooleano(boolean valor) {

@@ -8,7 +8,7 @@ public class Ginecologia extends Pacientes {
     private static final double PUNTS_DIABETIS = 0.5;
 
     private boolean primerHijo;
-    private boolean diabetisGestacional;
+    private boolean diabetesGestacional;
 
     /**
      * Crea un paciente de ginecologia.
@@ -18,24 +18,24 @@ public class Ginecologia extends Pacientes {
      * @param edad edad en años
      * @param alergia true si tiene alergia a algun medicamento.
      * @param primerHijo true si és el primer hijo.
-     * @param diabetisGestacional true si tiene diabetis gestacional.
+     * @param diabetesGestacional true si tiene diabetes gestacional.
      */
     public Ginecologia(String nombre, int edad, boolean alergia,
-                       boolean primerHijo, boolean diabetisGestacional) {
+                       boolean primerHijo, boolean diabetesGestacional) {
         super(nombre, edad, alergia);
         this.primerHijo = primerHijo;
-        this.diabetisGestacional = diabetisGestacional;
+        this.diabetesGestacional = diabetesGestacional;
     }
 
     public Pacientes copia(){
-        return new Ginecologia(getNom(), getEdad(), getAlergia(), this.primerHijo, this.diabetisGestacional);
+        return new Ginecologia(getNom(), getEdad(), getAlergia(), this.primerHijo, this.diabetesGestacional);
     }
     public boolean isPrimerHijo() {
         return primerHijo;
     }
 
-    public boolean isDiabetisGestacional() {
-        return diabetisGestacional;
+    public boolean isDiabetesGestacional() {
+        return diabetesGestacional;
     }
 
    
@@ -45,7 +45,7 @@ public class Ginecologia extends Pacientes {
         if (primerHijo) {
             grau += PUNTS_PRIMER_FILL;
         }
-        if (diabetisGestacional) {
+        if (diabetesGestacional) {
             grau += PUNTS_DIABETIS;
         }
         return grau;
@@ -60,6 +60,6 @@ public class Ginecologia extends Pacientes {
     public String toString() {
        
         return super.toString() +"\n\t Especialidad: "+ getEspecialitat() + "\n\t Primer hijo: " + formatBooleano(isPrimerHijo())
-                + "\n\t Diabetis gestacional: " + formatBooleano(isDiabetisGestacional());
+                + "\n\t Diabetis gestacional: " + formatBooleano(isDiabetesGestacional());
     }
 }

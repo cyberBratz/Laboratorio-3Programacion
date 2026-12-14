@@ -9,6 +9,10 @@ public class Cardiologia extends Pacientes {
         this.minutosPrimerSintoma = minutosPrimerSintoma;
     }
 
+    public double getMinutosPrimerSintomas(){
+        return minutosPrimerSintoma;
+    }
+
     public Pacientes copia(){
         return new Cardiologia(getNom(), getEdad(), getAlergia(), this.minutosPrimerSintoma);
     }
@@ -18,5 +22,12 @@ public class Cardiologia extends Pacientes {
 
         double grau = super.calcularGrauUrgencia() + puntos;
         return grau;
+    }
+
+    public String getEspecialitat() {
+        return "Cardiologia";
+    }
+    public String toString(){
+            return super.toString() +"\n\t Especialidad: "+ getEspecialitat() + "\n\t Minutos desde el primer sintoma: " + getMinutosPrimerSintomas();
     }
 }
