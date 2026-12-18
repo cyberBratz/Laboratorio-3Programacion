@@ -575,9 +575,7 @@ public class App {
     }
     // =====================================================================
     // 6. VALIDACIONES
-    // Cada método prueba una parte del programa con una sala propia (no toca
-    // la sala del menú) e imprime el resultado esperado junto al obtenido.
-    // Comenta las llamadas que no quieras ejecutar.
+
     // =====================================================================
 
     /** Ejecuta todas las validaciones, una detrás de otra. */
