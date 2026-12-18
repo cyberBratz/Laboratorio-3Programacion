@@ -1,23 +1,40 @@
 package Model;
-import Model.Pacientes;
-public class Altres extends Pacientes {
-    private String motiu;
 
-    public Altres (String nombre, int edad, boolean alergia, String motiu){
+/**
+ * Paciente de la categoría "Altres". No suma puntos extra al grado de urgencia.
+ */
+public class Altres extends Pacientes {
+
+    private static final long serialVersionUID = 1L;
+
+    private final String motiu;
+
+    /**
+     * Crea un paciente de la categoría Altres.
+     *
+     * @param nombre  nombre del paciente
+     * @param edad    edad en años
+     * @param alergia true si tiene alergia a algún medicamento
+     * @param motiu   breve explicación dada por el paciente
+     */
+    public Altres(String nombre, int edad, boolean alergia, String motiu) {
         super(nombre, edad, alergia);
         this.motiu = motiu;
     }
 
-    public String getMotiu(){
+    /** @return motivo de la visita */
+    public String getMotiu() {
         return motiu;
     }
 
-    public Pacientes copia(){
-        return new Altres(getNom(),getEdad(), getAlergia(), this.motiu);
+    @Override
+    public String getEspecialitat() {
+        return "Altres";
     }
 
-    public String toString(){
-        return super.toString() + "\n\t Especialitat: Altres"+
-        "\n\t Motiu:" + getMotiu();
+    @Override
+    public String toString() {
+        return super.toString() + "\n\t Especialidad: " + getEspecialitat()
+                + "\n\t Motivo: " + getMotiu();
     }
 }

@@ -1,0 +1,14 @@
+# Formato: G;nombre;edad;alergia;primerHijo;diabetes | C;nombre;edad;alergia;minutos | T;nombre;edad;alergia;zona | A;nombre;edad;alergia;motivo
+G;Karol;46;n;s;n
+G;Sebastian;17;s;s;n
+G;Laura;30;n;n;s
+G;Marta;28;n;s;s
+C;Pedro;50;n;22
+C;Carka;14;n;3
+C;Josep;66;s;95
+C;Anna;72;n;40
+T;Dani;56;s;Rodilla
+T;Luis;66;n;Brazo
+T;Clara;25;n;Tobillo
+A;Martina;33;s;Tos
+A;Joan;81;n;Mareos
