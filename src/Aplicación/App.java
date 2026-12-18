@@ -21,8 +21,9 @@ import Model.Traumatologia;
 /**
  * Programa principal: gestión de la sala de espera de urgencias.
  */
-public class App {
 
+public class App {
+    
     /** Edad máxima aceptada al introducir un paciente */
     private static final int EDAD_MAXIMA = 120;
 
@@ -41,6 +42,7 @@ public class App {
      * Punto de entrada: muestra el menú principal hasta que el usuario sale
      */
     public static void main(String[] args) {
+        // ejecutarValidaciones();
         try {
             ejecutarMenu();
         } catch (NoSuchElementException e) {
@@ -571,4 +573,254 @@ public class App {
             return false;
         }
     }
+    // =====================================================================
+    // 6. VALIDACIONES
+    // Cada método prueba una parte del programa con una sala propia (no toca
+    // la sala del menú) e imprime el resultado esperado junto al obtenido.
+    // Comenta las llamadas que no quieras ejecutar.
+    // =====================================================================
+
+    /** Ejecuta todas las validaciones, una detrás de otra. */
+    private static void ejecutarValidaciones() {
+        validarCargaDatos();
+        validarGradoUrgencia();
+        validarIncrementoYAsignacion();
+        validarConsultas();
+        validarExtraccion();
+        validarDatosInvalidos();
+        validarSalaLlena();
+        validarSalaVacia();
+        validarFicheroTexto();
+        validarGuardarCargar();
+        System.out.println("\n--- FIN DE LAS VALIDACIONES ---");
+    }
+
+    /** Crea una sala de prueba con cinco pacientes conocidos. */
+    private static SalaDeEspera crearSalaPrueba() throws SalaLlenaException {
+        SalaDeEspera sala = new SalaDeEspera();
+        sala.añadirPaciente(new Ginecologia("Laura", 30, true, true, true));
+        sala.añadirPaciente(new Cardiologia("Marta", 60, false, 30));
+        sala.añadirPaciente(new Traumatologia("Pedro", 40, false, "Rodilla"));
+        sala.añadirPaciente(new Altres("Ana", 20, true, "Mareo"));
+        sala.añadirPaciente(new Cardiologia("Luis", 80, true, 10));
+        return sala;
+    }
+
+    private static void validarCargaDatos() {
+        System.out.println("\n--- VALIDACIÓN: CARGA DE DATOS ---");
+        try {
+            SalaDeEspera sala = crearSalaPrueba();
+            System.out.println("Pacientes en la sala (esperado 5): " + sala.getMidaLlista());
+            System.out.println("Primero: " + sala.getPacient(0));
+            System.out.println("Último: " + sala.getPacient(sala.getMidaLlista() - 1));
+            System.out.println("Posición fuera de rango (esperado null): " + sala.getPacient(99));
+        } catch (SalaLlenaException e) {
+            System.out.println("ERROR inesperado: " + e.getMessage());
+        }
+    }
+
+    private static void validarGradoUrgencia() {
+        System.out.println("\n--- VALIDACIÓN: GRADO DE URGENCIA ---");
+        try {
+            SalaDeEspera sala = crearSalaPrueba();
+            // Ginecología: 30/20 + 0.3 + 0.5 = 2.30
+            System.out.println("Ginecología (esperado 2.30): " + formato(sala.getPacient(0).getGrauUrgencia()));
+            // Cardiología: 60/20 + (30/5)*0.1 = 3.60
+            System.out.println("Cardiología (esperado 3.60): " + formato(sala.getPacient(1).getGrauUrgencia()));
+            // Traumatología: 40/20 = 2.00
+            System.out.println("Traumatología (esperado 2.00): " + formato(sala.getPacient(2).getGrauUrgencia()));
+            // Altres: 20/20 = 1.00
+            System.out.println("Altres (esperado 1.00): " + formato(sala.getPacient(3).getGrauUrgencia()));
+        } catch (SalaLlenaException e) {
+            System.out.println("ERROR inesperado: " + e.getMessage());
+        }
+    }
+
+    private static void validarIncrementoYAsignacion() {
+        System.out.println("\n--- VALIDACIÓN: INCREMENTAR Y ASIGNAR URGENCIA ---");
+        try {
+            SalaDeEspera sala = crearSalaPrueba();
+            int idAna = sala.getPacient(3).getId();
+            sala.incrementarUrgencia(1.5);
+            System.out.println("Ana tras sumar 1.5 (esperado 2.50): "
+                    + formato(sala.buscarPorId(idAna).getGrauUrgencia()));
+            System.out.println("asignarUrgencia con Id existente (esperado true): " + sala.asignarUrgencia(idAna));
+            System.out.println("Ana tras reasignar (esperado 1.00): "
+                    + formato(sala.buscarPorId(idAna).getGrauUrgencia()));
+            System.out.println("asignarUrgencia con Id inexistente (esperado false): " + sala.asignarUrgencia(-5));
+            System.out.println("buscarPorId inexistente (esperado null): " + sala.buscarPorId(-5));
+        } catch (SalaLlenaException e) {
+            System.out.println("ERROR inesperado: " + e.getMessage());
+        }
+    }
+
+    private static void validarConsultas() {
+        System.out.println("\n--- VALIDACIÓN: CONSULTAS ---");
+        try {
+            SalaDeEspera sala = crearSalaPrueba();
+            System.out.println("Ginecología (esperado 1): " + sala.conteoEspecialidad(1));
+            System.out.println("Cardiología (esperado 2): " + sala.conteoEspecialidad(2));
+            System.out.println("Traumatología (esperado 1): " + sala.conteoEspecialidad(3));
+            System.out.println("Altres (esperado 1): " + sala.conteoEspecialidad(4));
+            System.out.println("Urgencia máxima Cardiología (esperado 4.20): " + formato(sala.urgenciaMaxima(2)));
+            System.out.println("Urgencia máxima Altres (esperado 1.00): " + formato(sala.urgenciaMaxima(4)));
+            System.out.println("Pacientes con alergia (esperado 3): " + sala.pacientesAlergia());
+            System.out.println("Con diabetes gestacional (esperado 1): " + sala.contarDiabetesGestacional());
+            System.out.println("Cardiología con más de 20 min (esperado 1): " + sala.contarCardiologiaMasDeMinutos(20));
+            System.out.println("Cardiología con más de 5 min (esperado 2): " + sala.contarCardiologiaMasDeMinutos(5));
+            System.out.println("Cardiología con más de 100 min (esperado 0): " + sala.contarCardiologiaMasDeMinutos(100));
+
+            SalaDeEspera sinCardio = new SalaDeEspera();
+            sinCardio.añadirPaciente(new Altres("Ana", 20, true, "Mareo"));
+            System.out.println("Urgencia máxima sin pacientes de esa especialidad (esperado -1): "
+                    + sinCardio.urgenciaMaxima(2));
+        } catch (SalaLlenaException e) {
+            System.out.println("ERROR inesperado: " + e.getMessage());
+        }
+    }
+
+    private static void validarExtraccion() {
+        System.out.println("\n--- VALIDACIÓN: ATENDER AL MÁS URGENTE ---");
+        try {
+            SalaDeEspera sala = crearSalaPrueba();
+            Pacientes primero = sala.extraerMasUrgente();
+            System.out.println("Primero atendido (esperado Luis): " + primero.getNom());
+            System.out.println("Pacientes restantes (esperado 4): " + sala.getMidaLlista());
+            Pacientes segundo = sala.extraerMasUrgente();
+            System.out.println("Segundo atendido (esperado Marta): " + segundo.getNom());
+            System.out.println("Pacientes restantes (esperado 3): " + sala.getMidaLlista());
+
+            SalaDeEspera vacia = new SalaDeEspera();
+            System.out.println("Extraer de sala vacía (esperado null): " + vacia.extraerMasUrgente());
+        } catch (SalaLlenaException e) {
+            System.out.println("ERROR inesperado: " + e.getMessage());
+        }
+    }
+
+        private static void validarDatosInvalidos() {
+        System.out.println("\n--- VALIDACIÓN: DATOS INVÁLIDOS ---");
+
+        // 1. Nombre vacío
+        try {
+            new Altres("  ", 30, false, "Tos");
+            System.out.println("Nombre vacío (esperado excepción): sin excepción");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Nombre vacío (esperado excepción): excepción (" + e.getMessage() + ")");
+        }
+
+        // 2. Edad negativa
+        try {
+            new Traumatologia("Pedro", -1, false, "Brazo");
+            System.out.println("Edad negativa (esperado excepción): sin excepción");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Edad negativa (esperado excepción): excepción (" + e.getMessage() + ")");
+        }
+
+        // 3. Minutos negativos
+        try {
+            new Cardiologia("Luis", 50, false, -10);
+            System.out.println("Minutos negativos (esperado excepción): sin excepción");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Minutos negativos (esperado excepción): excepción (" + e.getMessage() + ")");
+        }
+
+        // 4. Datos correctos
+        try {
+            new Cardiologia("Luis", 50, false, 0);
+            System.out.println("Datos correctos (esperado sin excepción): sin excepción");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Datos correctos (esperado sin excepción): excepción (" + e.getMessage() + ")");
+        }
+
+        // 5. Añadir null
+        SalaDeEspera sala = new SalaDeEspera();
+        try {
+            sala.añadirPaciente(null);
+            System.out.println("Añadir null (esperado 0 pacientes): " + sala.getMidaLlista());
+        } catch (SalaLlenaException e) {
+            System.out.println("ERROR inesperado: " + e.getMessage());
+        }
+    }
+
+
+    private static void validarSalaLlena() {
+        System.out.println("\n--- VALIDACIÓN: SALA LLENA ---");
+        SalaDeEspera sala = new SalaDeEspera();
+        boolean lanzada = false;
+        try {
+            for (int i = 0; i < 31; i++) {
+                sala.añadirPaciente(new Altres("Paciente", 20 + i, false, "Tos"));
+            }
+        } catch (SalaLlenaException e) {
+            lanzada = true;
+        }
+        System.out.println("SalaLlenaException al intentar el paciente 31 (esperado true): " + lanzada);
+        System.out.println("Pacientes en la sala (esperado 30): " + sala.getMidaLlista());
+    }
+
+    private static void validarSalaVacia() {
+        System.out.println("\n--- VALIDACIÓN: SALA VACÍA ---");
+        SalaDeEspera sala = new SalaDeEspera();
+        System.out.println("Pacientes (esperado 0): " + sala.getMidaLlista());
+        System.out.println("Conteo especialidad (esperado 0): " + sala.conteoEspecialidad(1));
+        System.out.println("Pacientes con alergia (esperado 0): " + sala.pacientesAlergia());
+        System.out.println("Urgencia máxima (esperado -1): " + sala.urgenciaMaxima(1));
+    }
+
+    private static void validarFicheroTexto() {
+        System.out.println("\n--- VALIDACIÓN: FICHERO DE TEXTO ---");
+        // 1) Fichero correcto
+        SalaDeEspera sala = new SalaDeEspera();
+        try {
+            sala.cargarDesdeTexto(FICHERO_PACIENTES);
+            System.out.println("Pacientes cargados de " + FICHERO_PACIENTES + ": " + sala.getMidaLlista());
+        } catch (IOException | FormatoFicheroException | SalaLlenaException e) {
+            System.out.println("No se ha podido cargar " + FICHERO_PACIENTES + ": " + e.getMessage());
+        }
+
+        // 2) Fichero que no existe
+        try {
+            new SalaDeEspera().cargarDesdeTexto("no_existe.txt");
+            System.out.println("Fichero inexistente: NO ha dado error (mal)");
+        } catch (FileNotFoundException e) {
+            System.out.println("Fichero inexistente (esperado FileNotFoundException): correcto");
+        } catch (IOException | FormatoFicheroException | SalaLlenaException e) {
+            System.out.println("Fichero inexistente: excepción distinta a la esperada (" + e + ")");
+        }
+
+    }
+
+    private static void validarGuardarCargar() {
+        System.out.println("\n--- VALIDACIÓN: GUARDAR Y CARGAR LA SALA ---");
+        File temporal = null;
+        try {
+            temporal = File.createTempFile("validacion_sala", ".dat");
+            SalaDeEspera original = crearSalaPrueba();
+            original.guardar(temporal.getPath());
+            SalaDeEspera leida = SalaDeEspera.cargar(temporal.getPath());
+            System.out.println("Pacientes tras cargar (esperado " + original.getMidaLlista() + "): "
+                    + leida.getMidaLlista());
+            boolean iguales = true;
+            for (int i = 0; i < original.getMidaLlista(); i++) {
+                if (original.getPacient(i).getId() != leida.getPacient(i).getId()
+                        || !original.getPacient(i).getNom().equals(leida.getPacient(i).getNom())) {
+                    iguales = false;
+                }
+            }
+            System.out.println("Mismos pacientes en el mismo orden (esperado true): " + iguales);
+        } catch (IOException | ClassNotFoundException | SalaLlenaException e) {
+            System.out.println("ERROR inesperado: " + e);
+        } finally {
+            if (temporal != null) {
+                temporal.delete();
+            }
+        }
+    }
+
+    /** Formatea un grado de urgencia con dos decimales. */
+    private static String formato(double valor) {
+        return String.format("%.2f", valor);
+    }
+
+    
 }
